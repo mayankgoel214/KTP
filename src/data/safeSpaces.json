@@ -1,0 +1,104 @@
+{
+  "safeSpaces": [
+    {
+      "id": "ss001",
+      "name": "VT Police Department",
+      "type": "police_station",
+      "latitude": 37.2280,
+      "longitude": -80.4250,
+      "address": "870 Washington St SW, Blacksburg, VA",
+      "available24_7": true,
+      "phone": "540-231-6411",
+      "description": "Campus police headquarters"
+    },
+    {
+      "id": "ss002",
+      "name": "Lavery Hall",
+      "type": "building_24_7",
+      "latitude": 37.2308,
+      "longitude": -80.4234,
+      "address": "540 Prices Fork Rd, Blacksburg, VA",
+      "available24_7": true,
+      "description": "24/7 accessible residence hall"
+    },
+    {
+      "id": "ss003",
+      "name": "Newman Library",
+      "type": "library",
+      "latitude": 37.2299,
+      "longitude": -80.4186,
+      "address": "Virginia Tech, Blacksburg, VA",
+      "available24_7": false,
+      "hours": "24/7 during semester",
+      "description": "Main campus library with late hours"
+    },
+    {
+      "id": "ss004",
+      "name": "McComas Hall (Rec Center)",
+      "type": "recreation",
+      "latitude": 37.2244,
+      "longitude": -80.4211,
+      "address": "290 Beamer Way, Blacksburg, VA",
+      "available24_7": false,
+      "hours": "6 AM - 12 AM",
+      "description": "Campus recreation center"
+    },
+    {
+      "id": "ss005",
+      "name": "Squires Student Center",
+      "type": "student_center",
+      "latitude": 37.2297,
+      "longitude": -80.4189,
+      "address": "290 College Ave, Blacksburg, VA",
+      "available24_7": false,
+      "hours": "7 AM - 11 PM",
+      "description": "Main student center with food and services"
+    },
+    {
+      "id": "ss006",
+      "name": "Women's Center at VT",
+      "type": "support_center",
+      "latitude": 37.2294,
+      "longitude": -80.4201,
+      "address": "300 Turner St NW, Blacksburg, VA",
+      "available24_7": false,
+      "hours": "8 AM - 5 PM weekdays",
+      "phone": "540-231-7806",
+      "description": "Support services for women students"
+    },
+    {
+      "id": "bl001",
+      "name": "Blue Light - Drill Field",
+      "type": "emergency_phone",
+      "latitude": 37.2291,
+      "longitude": -80.4218,
+      "available24_7": true,
+      "description": "Emergency blue light phone"
+    },
+    {
+      "id": "bl002",
+      "name": "Blue Light - West Campus",
+      "type": "emergency_phone",
+      "latitude": 37.2265,
+      "longitude": -80.4275,
+      "available24_7": true,
+      "description": "Emergency blue light phone"
+    },
+    {
+      "id": "bl003",
+      "name": "Blue Light - North Campus",
+      "type": "emergency_phone",
+      "latitude": 37.2335,
+      "longitude": -80.4211,
+      "available24_7": true,
+      "description": "Emergency blue light phone"
+    }
+  ],
+  "blueLightLocations": [
+    {"id": "bl001", "latitude": 37.2291, "longitude": -80.4218},
+    {"id": "bl002", "latitude": 37.2265, "longitude": -80.4275},
+    {"id": "bl003", "latitude": 37.2335, "longitude": -80.4211},
+    {"id": "bl004", "latitude": 37.2310, "longitude": -80.4165},
+    {"id": "bl005", "latitude": 37.2255, "longitude": -80.4190}
+  ]
+}

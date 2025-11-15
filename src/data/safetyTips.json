@@ -1,0 +1,149 @@
+{
+  "generalTips": [
+    {
+      "id": "tip001",
+      "category": "awareness",
+      "title": "Stay Alert",
+      "description": "Keep your head up, avoid distractions, and stay aware of your surroundings."
+    },
+    {
+      "id": "tip002",
+      "category": "visibility",
+      "title": "Walk in Well-Lit Areas",
+      "description": "Stick to well-lit, populated routes even if they're slightly longer."
+    },
+    {
+      "id": "tip003",
+      "category": "communication",
+      "title": "Share Your Location",
+      "description": "Let trusted friends or family know where you're going and when you'll arrive."
+    },
+    {
+      "id": "tip004",
+      "category": "preparation",
+      "title": "Trust Your Instincts",
+      "description": "If something feels wrong, it probably is. Don't hesitate to change your route or seek help."
+    },
+    {
+      "id": "tip005",
+      "category": "visibility",
+      "title": "Make Eye Contact",
+      "description": "Brief eye contact shows confidence and that you've noticed others around you."
+    }
+  ],
+  "emergencyTips": [
+    {
+      "id": "em001",
+      "situation": "being_followed",
+      "title": "If You're Being Followed",
+      "steps": [
+        "Don't go home - head to a public, well-lit area",
+        "Cross the street or change direction to confirm",
+        "Call campus police: 540-231-6411",
+        "Enter a business or knock on a door",
+        "Use SafeHer's SilentSOS feature"
+      ]
+    },
+    {
+      "id": "em002",
+      "situation": "verbal_harassment",
+      "title": "Verbal Harassment",
+      "steps": [
+        "Don't engage or respond",
+        "Keep walking with purpose",
+        "Move to a populated area",
+        "Document if safe to do so",
+        "Report to campus authorities"
+      ]
+    },
+    {
+      "id": "em003",
+      "situation": "physical_threat",
+      "title": "Immediate Physical Threat",
+      "steps": [
+        "Yell \"FIRE!\" to attract attention",
+        "Run toward people and lights",
+        "Activate SOS immediately",
+        "Call 911 if safe to do so",
+        "Fight back if necessary - aim for eyes, nose, throat, groin"
+      ]
+    },
+    {
+      "id": "em004",
+      "situation": "car_approach",
+      "title": "Suspicious Vehicle Approaching",
+      "steps": [
+        "Turn and walk in the opposite direction",
+        "Don't get close to the vehicle",
+        "Note the license plate if possible",
+        "Head to the nearest safe space",
+        "Call campus police immediately"
+      ]
+    }
+  ],
+  "preventionStrategies": [
+    {
+      "id": "prev001",
+      "title": "Before You Walk",
+      "tips": [
+        "Check SafeHer's route safety scores",
+        "Notify a friend of your plans",
+        "Charge your phone fully",
+        "Wear comfortable shoes you can run in",
+        "Have emergency contacts ready"
+      ]
+    },
+    {
+      "id": "prev002",
+      "title": "During Your Walk",
+      "tips": [
+        "Keep phone accessible but not distracting",
+        "Walk with confidence and purpose",
+        "Avoid wearing headphones or keep volume low",
+        "Stay in well-populated areas",
+        "Check in at regular intervals"
+      ]
+    },
+    {
+      "id": "prev003",
+      "title": "Night Walking Specific",
+      "tips": [
+        "Carry a flashlight or use phone light",
+        "Walk against traffic to see approaching vehicles",
+        "Avoid shortcuts through isolated areas",
+        "Stay near blue light emergency phones",
+        "Consider using SafeHer's buddy system"
+      ]
+    }
+  ],
+  "resourceContacts": [
+    {
+      "id": "res001",
+      "name": "VT Police Department",
+      "phone": "540-231-6411",
+      "available": "24/7",
+      "type": "emergency"
+    },
+    {
+      "id": "res002",
+      "name": "Women's Center at VT",
+      "phone": "540-231-7806",
+      "available": "Weekdays 8 AM - 5 PM",
+      "type": "support"
+    },
+    {
+      "id": "res003",
+      "name": "VTPD Anonymous Tip Line",
+      "phone": "540-231-3000",
+      "available": "24/7",
+      "type": "reporting"
+    },
+    {
+      "id": "res004",
+      "name": "Counseling Center",
+      "phone": "540-231-6557",
+      "available": "24/7 Crisis Line",
+      "type": "mental_health"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(npm install)",
+      "Bash(node -e:*)",
+      "Bash(npm install:*)",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(npx expo start --clear)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(npx expo start:*)",
+      "Bash(npx expo install:*)",
+      "Bash(timeout /t 5 /nobreak)",
+      "Bash(nul)",
+      "Bash(curl:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(node --version)",
+      "Bash(npm:*)",
+      "Bash(node -c:*)",
+      "Bash(for file in src/context/*.js)",
+      "Bash(do echo \"Checking $file\")",
+      "Bash(done)",
+      "Bash(for file in src/data/*.json)",
+      "Bash(for file in src/components/ui/*.js)",
+      "Bash(timeout:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
