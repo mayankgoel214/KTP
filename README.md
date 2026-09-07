@@ -45,10 +45,18 @@ rather than assuming success.
 
 ## What is not live in this build
 
-- **Google Maps tiles and directions need a Maps API key**, which this build
-  ships without — both map screens say so on screen rather than showing a blank
-  grey rectangle. Route scoring, safe-space data and incident counts are local
-  and unaffected.
+- **Google Maps needs a Maps API key.** Put one in `.env` as
+  `GOOGLE_MAPS_API_KEY` and `app.config.js` injects it into the Android
+  manifest at build time, so it never lands in a committed file. Without a key
+  the map screens say so on screen instead of rendering — and note they must
+  not mount at all in that case: `react-native-maps` throws
+  `API key not found` from `MapsInitializer` while constructing the native
+  view, which kills the process rather than degrading.
+- **Restrict any key you use here.** A Maps key ships inside the APK and can
+  always be extracted, so secrecy is not the protection — restrictions are.
+  Lock it to Android apps (package `com.safeherai.app` plus your signing
+  certificate's SHA-1) and to the Maps SDK for Android only. So restricted, an
+  extracted copy is useless anywhere else.
 - **The AI advisor needs an OpenAI key** and is offline without one; the chat
   says so plainly. Every other feature works with no key at all.
 - Crime zones, safe spaces and lighting data are a **seeded snapshot** of VT
