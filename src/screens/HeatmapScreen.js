@@ -8,6 +8,7 @@ import { getAllReports, generateHeatmapData } from '../services/storage/localRep
 import crimeData from '../data/crimeData.json';
 import { hasMapsKey } from '../constants/Config';
 import MissingKeyBanner from '../components/ui/MissingKeyBanner';
+import MapPlaceholder from '../components/ui/MapPlaceholder';
 import Card from '../components/ui/Card';
 
 export default function HeatmapScreen() {
@@ -79,6 +80,9 @@ export default function HeatmapScreen() {
           detail="The heatmap draws on map tiles, which need a Maps API key. Incident counts below are local and still accurate."
         />
       )}
+      {!hasMapsKey() ? (
+        <MapPlaceholder note="The incident counts and zone list below are local data and still accurate." />
+      ) : (
       <MapView
         provider={PROVIDER_GOOGLE}
         style={styles.map}
@@ -120,6 +124,7 @@ export default function HeatmapScreen() {
           </Marker>
         ))}
       </MapView>
+      )}
 
       {/* Legend Card */}
       <View style={styles.legendContainer}>

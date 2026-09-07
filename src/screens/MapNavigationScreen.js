@@ -19,6 +19,7 @@ import safeSpacesData from '../data/safeSpaces.json';
 import { calculateSafetyScore } from '../services/safety/safetyScoring';
 import { API_KEYS, hasMapsKey } from '../constants/Config';
 import MissingKeyBanner from '../components/ui/MissingKeyBanner';
+import MapPlaceholder from '../components/ui/MapPlaceholder';
 import SafetyBadge from '../components/ui/SafetyBadge';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
@@ -232,7 +233,10 @@ export default function MapNavigationScreen() {
         />
       )}
 
-      {/* Map */}
+      {/* Map. Not mounted at all without a key — see MapPlaceholder. */}
+      {!hasMapsKey() ? (
+        <MapPlaceholder note="Route scoring below is unaffected: it runs on local data, not on map tiles." />
+      ) : (
       <MapView
         ref={mapRef}
         provider={PROVIDER_GOOGLE}
@@ -290,6 +294,7 @@ export default function MapNavigationScreen() {
           />
         ))}
       </MapView>
+      )}
 
       {/* Controls */}
       <View style={styles.controls}>
