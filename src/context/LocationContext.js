@@ -34,16 +34,10 @@ export const LocationProvider = ({ children }) => {
         setLocationPermission('granted');
         getCurrentLocation();
 
-        // Request background permission for safety tracking (works in production builds)
-        try {
-          const { status: backgroundStatus } = await Location.requestBackgroundPermissionsAsync();
-          if (backgroundStatus === 'granted') {
-            console.log('Background location permission granted');
-          }
-        } catch (bgError) {
-          // Expected in Expo Go - background location works in production builds
-          console.log('Background location not available (expected in Expo Go)');
-        }
+        // Background location is deliberately NOT requested. Nothing here runs
+        // location updates in the background, and on Android 11+ the request
+        // cannot be granted from a dialog — the OS sends the user out to the
+        // system settings screen, which it did on every single launch.
       } else {
         setLocationPermission('denied');
         // Use default VT location

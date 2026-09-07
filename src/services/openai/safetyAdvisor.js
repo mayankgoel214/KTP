@@ -1,9 +1,16 @@
 import OpenAI from 'openai';
-import { API_KEYS, OPENAI_CONFIG } from '../../constants/Config';
+import { API_KEYS, OPENAI_CONFIG, hasOpenAIKey } from '../../constants/Config';
 
 const openai = new OpenAI({
   apiKey: API_KEYS.OPENAI,
 });
+
+// Shown when no key is configured. The safety tips, route scoring and SOS
+// features are local, so the rest of the app keeps working without a model.
+export const AI_UNCONFIGURED_MESSAGE =
+  'The AI advisor is not live in this build — no OpenAI key is configured. ' +
+  'Safety tips, route scoring and SOS all work offline. In an emergency call ' +
+  '911, or VT campus police at 540-231-6411.';
 
 /**
  * HerGuardian AI - Safety Advisor Service
@@ -11,6 +18,14 @@ const openai = new OpenAI({
  */
 
 export const getSafetyAdvice = async (userMessage, context = {}) => {
+  if (!hasOpenAIKey()) {
+    return {
+      success: false,
+      message: AI_UNCONFIGURED_MESSAGE,
+      isAPIKeyError: true,
+    };
+  }
+
   try {
     const systemPrompt = buildSystemPrompt(context);
 
@@ -148,6 +163,16 @@ VT Campus Resources:
  * Chat with HerGuardian AI (maintains conversation history)
  */
 export const chatWithAdvisor = async (messages) => {
+  if (!hasOpenAIKey()) {
+    return {
+      success: false,
+      message: AI_UNCONFIGURED_MESSAGE,
+      role: 'assistant',
+      isAPIKeyError: true,
+      isUnconfigured: true,
+    };
+  }
+
   try {
     const completion = await openai.chat.completions.create({
       model: OPENAI_CONFIG.model,

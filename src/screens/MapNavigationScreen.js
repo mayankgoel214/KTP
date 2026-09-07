@@ -17,7 +17,8 @@ import { useSafety } from '../context/SafetyContext';
 import { useUser } from '../context/UserContext';
 import safeSpacesData from '../data/safeSpaces.json';
 import { calculateSafetyScore } from '../services/safety/safetyScoring';
-import { API_KEYS } from '../constants/Config';
+import { API_KEYS, hasMapsKey } from '../constants/Config';
+import MissingKeyBanner from '../components/ui/MissingKeyBanner';
 import SafetyBadge from '../components/ui/SafetyBadge';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
@@ -222,6 +223,13 @@ export default function MapNavigationScreen() {
             </TouchableOpacity>
           ))}
         </View>
+      )}
+
+      {!hasMapsKey() && (
+        <MissingKeyBanner
+          feature="Google Maps"
+          detail="Map tiles and turn-by-turn directions need a Maps API key. Route safety scoring runs offline and is unaffected."
+        />
       )}
 
       {/* Map */}

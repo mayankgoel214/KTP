@@ -3,11 +3,16 @@ import {
   GOOGLE_MAPS_API_KEY,
 } from '@env';
 
-// TEMPORARY FIX: Hardcoded API key to bypass .env caching
+// Keys come from .env (see .env.example) and are never committed. Two live
+// keys were hardcoded here until 2026-09-07; both are burned — see README.
 export const API_KEYS = {
-  OPENAI: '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',
-  GOOGLE_MAPS: GOOGLE_MAPS_API_KEY || 'AIzaSyBhNBCFQKc4WsMVfoB3Ucy8Mx22GZrubws',
+  OPENAI: OPENAI_API_KEY || '',
+  GOOGLE_MAPS: GOOGLE_MAPS_API_KEY || '',
 };
+
+// A feature whose key is missing says so in the UI rather than failing quietly.
+export const hasOpenAIKey = () => API_KEYS.OPENAI.length > 0;
+export const hasMapsKey = () => API_KEYS.GOOGLE_MAPS.length > 0;
 
 // VT Campus Default Location
 export const DEFAULT_LOCATION = {

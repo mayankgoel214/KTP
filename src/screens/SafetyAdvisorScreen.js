@@ -43,8 +43,10 @@ export default function SafetyAdvisorScreen() {
       // Show alert for API key errors
       if (response.isAPIKeyError) {
         Alert.alert(
-          'API Key Error',
-          'Your OpenAI API key is invalid or expired. Please get a new API key from https://platform.openai.com/api-keys and update the .env file.\n\nNote: All other features (Map Navigation, Community Reports, Heatmap, Emergency Contacts, SOS) work without an API key.',
+          response.isUnconfigured ? 'AI Advisor Not Configured' : 'API Key Error',
+          response.isUnconfigured
+            ? 'This build ships without an OpenAI key, so the advisor is offline. Add OPENAI_API_KEY to .env and rebuild to enable it.\n\nEverything else — route scoring, the heatmap, community reports, emergency contacts and SOS — works without a key.'
+            : 'Your OpenAI API key was rejected. Check OPENAI_API_KEY in .env.\n\nAll other features work without an API key.',
           [{ text: 'OK' }]
         );
       }

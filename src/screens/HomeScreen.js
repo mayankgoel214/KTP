@@ -82,7 +82,7 @@ export default function HomeScreen({ navigation }) {
     if (result.success) {
       Alert.alert('SOS Sent', 'Emergency contacts have been notified');
     } else {
-      Alert.alert('Error', 'Failed to send SOS alert');
+      Alert.alert('SOS Not Sent', result.message || 'Failed to send SOS alert');
     }
   };
 

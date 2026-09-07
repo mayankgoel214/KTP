@@ -6,6 +6,8 @@ import Colors from '../constants/Colors';
 import { useLocation } from '../context/LocationContext';
 import { getAllReports, generateHeatmapData } from '../services/storage/localReports';
 import crimeData from '../data/crimeData.json';
+import { hasMapsKey } from '../constants/Config';
+import MissingKeyBanner from '../components/ui/MissingKeyBanner';
 import Card from '../components/ui/Card';
 
 export default function HeatmapScreen() {
@@ -71,6 +73,12 @@ export default function HeatmapScreen() {
 
   return (
     <View style={styles.container}>
+      {!hasMapsKey() && (
+        <MissingKeyBanner
+          feature="Google Maps"
+          detail="The heatmap draws on map tiles, which need a Maps API key. Incident counts below are local and still accurate."
+        />
+      )}
       <MapView
         provider={PROVIDER_GOOGLE}
         style={styles.map}

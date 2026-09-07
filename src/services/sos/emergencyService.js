@@ -43,9 +43,13 @@ export const triggerSOS = async (params) => {
     // 4. Start location sharing (would be real-time in production)
     // This would typically start a background task that continuously updates location
 
+    // SMS is the primary alert, so its outcome is the SOS outcome. Reporting
+    // success when the message never left would be the worst possible lie here.
     return {
-      success: true,
-      message: 'SOS alert sent successfully',
+      success: smsResult.success,
+      message: smsResult.success
+        ? 'SOS alert sent successfully'
+        : `SOS alert NOT sent: ${smsResult.error || 'the message was not confirmed as sent'}`,
       smsStatus: smsResult,
       emergencyLog,
     };
@@ -128,9 +132,10 @@ export const sendEmergencyNotification = async (reason) => {
 
     return { success: true };
   } catch (error) {
-    // Gracefully handle notification errors (expected in Expo Go)
-    console.log('Notification not sent (expected in Expo Go)');
-    return { success: true }; // Still return success since SMS is primary
+    // Report the failure. SMS is the primary alert and is reported separately,
+    // but a notification that never fired must not read as one that did.
+    console.error('Emergency notification failed:', error.message);
+    return { success: false, error: error.message };
   }
 };
 
