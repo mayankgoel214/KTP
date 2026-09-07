@@ -5,7 +5,9 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
     "splash": {
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#8B5CF6"
     },
@@ -16,14 +18,15 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.safeherai.app",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "SafeHer AI needs your location to provide safe route navigation and emergency services.",
-        "NSLocationAlwaysUsageDescription": "SafeHer AI uses your location to monitor your safety during walks and trigger alerts if needed.",
-        "NSCameraUsageDescription": "SafeHer AI may use your camera to capture evidence during emergencies.",
-        "NSMicrophoneUsageDescription": "SafeHer AI may use your microphone for voice-activated emergency triggers."
+        "NSLocationWhenInUseUsageDescription": "SafeHer AI uses your location to score the safety of walking routes around you and to share your position if you trigger an SOS."
       }
     },
     "android": {
       "package": "com.safeherai.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#8B5CF6"
+      },
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
@@ -32,6 +35,7 @@
       ]
     },
     "web": {
+      "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
     "plugins": [
